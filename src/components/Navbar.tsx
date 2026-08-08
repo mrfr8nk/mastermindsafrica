@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import { Wordmark } from "@/components/Wordmark";
 import { ActionLink } from "@/components/Action";
 import { RegisterDialog } from "@/components/RegisterDialog";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -72,6 +73,8 @@ export function Navbar() {
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </div>
+      <ScrollProgress />
+
 
       {open ? (
         <div className="border-t border-border bg-white lg:hidden">

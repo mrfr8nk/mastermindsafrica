@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Wordmark } from "@/components/Wordmark";
+import { Brandmark } from "@/components/Brandmark";
 import { BRAND } from "@/data/site";
 
 const columns = [
@@ -39,7 +40,12 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-navy text-white">
       <div className="absolute inset-0 grid-bg-dark opacity-40" aria-hidden="true" />
+      <Brandmark
+        invert
+        className="pointer-events-none absolute -right-10 -bottom-10 size-64 opacity-[0.06]"
+      />
       <div className="container-wide relative py-16 lg:py-20">
+
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div>
             <Wordmark tone="light" />
