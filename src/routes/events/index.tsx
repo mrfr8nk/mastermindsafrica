@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/PageHeader";
 import { EventCard } from "@/components/cards";
-import { competitions, events } from "@/data/site";
+import { useCompetitions, useEvents } from "@/hooks/useContent";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/events/")({
@@ -25,6 +25,8 @@ export const Route = createFileRoute("/events/")({
 
 function EventsPage() {
   const [filter, setFilter] = useState<string>("all");
+  const competitions = useCompetitions();
+  const events = useEvents();
   const filtered = filter === "all" ? events : events.filter((e) => e.competition === filter);
 
   return (

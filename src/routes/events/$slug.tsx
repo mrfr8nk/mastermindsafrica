@@ -3,6 +3,8 @@ import { CalendarDays, MapPin, Tag } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { RegisterDialog } from "@/components/RegisterDialog";
 import { events } from "@/data/site";
+import { useEvents } from "@/hooks/useContent";
+
 import type { MMEvent } from "@/types";
 
 export const Route = createFileRoute("/events/$slug")({
@@ -35,7 +37,11 @@ export const Route = createFileRoute("/events/$slug")({
 });
 
 function EventDetail() {
-  const { event } = Route.useLoaderData();
+  const { event: fallback } = Route.useLoaderData();
+  const params = Route.useParams();
+  const live = useEvents();
+  const event = live.find((e) => e.slug === params.slug) ?? fallback;
+
 
   return (
     <>

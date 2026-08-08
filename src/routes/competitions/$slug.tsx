@@ -3,7 +3,9 @@ import { PageHeader } from "@/components/PageHeader";
 import { ActionLink } from "@/components/Action";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import { EventCard } from "@/components/cards";
-import { competitions, events } from "@/data/site";
+import { competitions } from "@/data/site";
+import { useCompetitions, useEvents } from "@/hooks/useContent";
+
 import type { Competition } from "@/types";
 
 export const Route = createFileRoute("/competitions/$slug")({
@@ -36,8 +38,13 @@ export const Route = createFileRoute("/competitions/$slug")({
 });
 
 function CompetitionDetail() {
-  const { competition } = Route.useLoaderData();
-  const related = events.filter((e) => e.competition === competition.slug);
+  const { competition: fallback } = Route.useLoaderData();
+  const params = Route.useParams();
+  const liveCompetitions = useCompetitions();
+  const liveEvents = useEvents();
+  const competition = liveCompetitions.find((c) => c.slug === params.slug) ?? fallback;
+  const related = liveEvents.filter((e) => e.competition === competition.slug);
+
 
   return (
     <>

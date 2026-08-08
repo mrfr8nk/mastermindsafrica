@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Medal, Trophy } from "lucide-react";
-import { leaderboard } from "@/data/site";
+import { useLeaderboard } from "@/hooks/useContent";
 import type { ResultRow } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +12,7 @@ const tabs = [
 
 export function LeaderboardTable() {
   const [tab, setTab] = useState<(typeof tabs)[number]["key"]>("schools");
+  const leaderboard = useLeaderboard();
   const rows: ResultRow[] = leaderboard[tab];
 
   return (

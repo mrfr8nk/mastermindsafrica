@@ -22,17 +22,20 @@ import { LeaderboardTable } from "@/components/LeaderboardTable";
 import { Reveal } from "@/components/Reveal";
 import { Brandmark } from "@/components/Brandmark";
 import { CompetitionCard, EventCard, NewsCard, StatCard, TestimonialCard } from "@/components/cards";
-import { competitions, events, howItWorks, impact, news, partners, testimonials } from "@/data/site";
+import { howItWorks, impact, partners, testimonials } from "@/data/site";
+import { useCompetitions, useEvents, useGallery, useNews } from "@/hooks/useContent";
+import { Parallax } from "@/components/motion/Parallax";
+import { TiltCard } from "@/components/motion/TiltCard";
 import quizImg from "@/assets/learners-quiz.jpg.asset.json";
 import debateImg from "@/assets/learners-debate.jpg.asset.json";
 import writeImg from "@/assets/learners-write.jpg.asset.json";
 import celebrateImg from "@/assets/learners-celebrate.jpg.asset.json";
 
-const gallery = [
-  { src: quizImg.url, alt: "Students competing in a quiz round", caption: "Quiz rounds" },
-  { src: debateImg.url, alt: "A student speaking at a debate podium", caption: "Debate & speaking" },
-  { src: writeImg.url, alt: "Students writing an academic olympiad paper", caption: "Written qualifiers" },
-  { src: celebrateImg.url, alt: "Students celebrating with a trophy", caption: "Championship day" },
+const fallbackGallery = [
+  { id: "quiz", image_url: quizImg.url, alt_text: "Students competing in a quiz round", caption: "Quiz rounds" },
+  { id: "debate", image_url: debateImg.url, alt_text: "A student speaking at a debate podium", caption: "Debate & speaking" },
+  { id: "write", image_url: writeImg.url, alt_text: "Students writing an academic olympiad paper", caption: "Written qualifiers" },
+  { id: "celebrate", image_url: celebrateImg.url, alt_text: "Students celebrating with a trophy", caption: "Championship day" },
 ];
 
 export const Route = createFileRoute("/")({
@@ -87,6 +90,11 @@ const involvement = [
 ] as const;
 
 function Home() {
+  const competitions = useCompetitions();
+  const events = useEvents();
+  const news = useNews();
+  const gallery = useGallery(fallbackGallery);
+
   return (
     <>
       <Hero />
@@ -218,11 +226,11 @@ function Home() {
           </Reveal>
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {gallery.map((g, i) => (
-              <Reveal key={g.src} anim="zoom" delay={i * 110}>
+              <Reveal key={g.id} anim="zoom" delay={i * 110}>
                 <figure className="photo-frame group relative aspect-4/5 overflow-hidden rounded-[1.5rem] border border-border">
                   <img
-                    src={g.src}
-                    alt={g.alt}
+                    src={g.image_url}
+                    alt={g.alt_text}
                     width={1280}
                     height={960}
                     loading="lazy"
@@ -416,7 +424,9 @@ function Home() {
             description="Connecting young people through ideas, competition and opportunity."
           />
           <div className="mt-14">
-            <AfricaMap />
+            <Parallax speed={0.12}>
+              <AfricaMap />
+            </Parallax>
           </div>
         </div>
       </section>
@@ -426,8 +436,12 @@ function Home() {
         <div className="container-wide">
           <SectionHeader eyebrow="Impact" title="GROWING, HONESTLY." description="We publish numbers only once they are verified." />
           <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-5">
-            {impact.map((s) => (
-              <StatCard key={s.label} stat={s} />
+            {impact.map((s, i) => (
+              <Reveal key={s.label} anim="up" delay={i * 90}>
+                <TiltCard>
+                  <StatCard stat={s} />
+                </TiltCard>
+              </Reveal>
             ))}
           </div>
         </div>

@@ -2,8 +2,11 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { CheckCircle2, Mail } from "lucide-react";
+import { toast } from "sonner";
 import { PageHeader } from "@/components/PageHeader";
-import { BRAND } from "@/data/site";
+import { supabase } from "@/integrations/supabase/client";
+import { useSiteSettings } from "@/hooks/useContent";
+
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -48,8 +51,11 @@ const fieldClass =
 function ContactPage() {
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const settings = useSiteSettings();
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget).entries());
     const parsed = schema.safeParse(data);
@@ -60,8 +66,22 @@ function ContactPage() {
       return;
     }
     setErrors({});
+    setSending(true);
+    const v = parsed.data;
+    const { error } = await supabase.from("contact_messages").insert({
+      name: v.name,
+      email: v.email,
+      subject: v.organisation ? `${v.subject} — ${v.organisation}` : v.subject,
+      message: v.message,
+    });
+    setSending(false);
+    if (error) {
+      toast.error("We couldn't send that — please try again.");
+      return;
+    }
     setSent(true);
   }
+
 
   return (
     <>
@@ -77,11 +97,37 @@ function ContactPage() {
             <p className="mt-5 text-[0.6rem] font-extrabold tracking-[0.2em] text-muted-foreground uppercase">
               Email
             </p>
-            <p className="text-lg font-extrabold break-all text-navy">{BRAND.email}</p>
+            <a
+              href={`mailto:${settings.email}`}
+              className="text-lg font-extrabold break-all text-navy underline-offset-4 hover:underline"
+            >
+              {settings.email}
+            </a>
+            {settings.phone ? (
+              <>
+                <p className="mt-6 text-[0.6rem] font-extrabold tracking-[0.2em] text-muted-foreground uppercase">
+                  Phone
+                </p>
+                <a href={`tel:${settings.phone}`} className="text-lg font-extrabold text-navy">
+                  {settings.phone}
+                </a>
+              </>
+            ) : null}
+            {settings.address || settings.city ? (
+              <>
+                <p className="mt-6 text-[0.6rem] font-extrabold tracking-[0.2em] text-muted-foreground uppercase">
+                  Address
+                </p>
+                <p className="text-base font-semibold text-navy">
+                  {[settings.address, settings.city, settings.country].filter(Boolean).join(", ")}
+                </p>
+              </>
+            ) : null}
             <p className="mt-8 text-sm text-muted-foreground">
-              Established {BRAND.founded}. Enquiries are answered by the Masterminds Africa team.
+              Established {settings.founded}. Enquiries are answered by the Masterminds Africa team.
             </p>
           </div>
+
 
           {sent ? (
             <div className="rounded-3xl border border-border bg-white p-10 text-center">
@@ -124,9 +170,11 @@ function ContactPage() {
               <div className="sm:col-span-2">
                 <button
                   type="submit"
-                  className="inline-flex h-13 items-center justify-center rounded-full bg-brand-red px-8 text-[0.95rem] font-bold text-white transition-all hover:bg-brand-red/90 hover:shadow-lift"
+                  disabled={sending}
+                  className="inline-flex h-13 items-center justify-center rounded-full bg-brand-red px-8 text-[0.95rem] font-bold text-white transition-all hover:bg-brand-red/90 hover:shadow-lift disabled:opacity-60"
                 >
-                  Send Message
+                  {sending ? "Sending…" : "Send Message"}
+
                 </button>
               </div>
             </form>

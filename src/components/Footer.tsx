@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Wordmark } from "@/components/Wordmark";
 import { Brandmark } from "@/components/Brandmark";
-import { BRAND } from "@/data/site";
+import { useSiteSettings } from "@/hooks/useContent";
 
 const columns = [
   {
@@ -34,9 +34,17 @@ const columns = [
   },
 ] as const;
 
-const social = ["Instagram", "Facebook", "X", "LinkedIn", "YouTube"];
+const socialKeys = [
+  { key: "instagram", label: "Instagram" },
+  { key: "facebook", label: "Facebook" },
+  { key: "twitter", label: "X" },
+  { key: "linkedin", label: "LinkedIn" },
+  { key: "youtube", label: "YouTube" },
+] as const;
 
 export function Footer() {
+  const settings = useSiteSettings();
+
   return (
     <footer className="relative overflow-hidden bg-navy text-white">
       <div className="absolute inset-0 grid-bg-dark opacity-40" aria-hidden="true" />
@@ -49,10 +57,27 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div>
             <Wordmark tone="light" />
-            <p className="mt-6 max-w-xs text-lg font-bold text-white">{BRAND.statement}</p>
+            <p className="mt-6 max-w-xs text-lg font-bold text-white">{settings.statement}</p>
             <p className="mt-2 text-sm text-white/60">
-              Established {BRAND.founded}. Built for the future.
+              Established {settings.founded}. Built for the future.
             </p>
+            <ul className="mt-6 space-y-2 text-sm text-white/70">
+              <li>
+                <a href={`mailto:${settings.email}`} className="transition-colors hover:text-white">
+                  {settings.email}
+                </a>
+              </li>
+              {settings.phone ? (
+                <li>
+                  <a href={`tel:${settings.phone}`} className="transition-colors hover:text-white">
+                    {settings.phone}
+                  </a>
+                </li>
+              ) : null}
+              {settings.address || settings.city ? (
+                <li>{[settings.address, settings.city, settings.country].filter(Boolean).join(", ")}</li>
+              ) : null}
+            </ul>
           </div>
 
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
@@ -80,21 +105,38 @@ export function Footer() {
                 Follow
               </h3>
               <ul className="mt-5 space-y-3">
-                {social.map((s) => (
-                  <li key={s}>
-                    <span className="text-sm text-white/70">{s}</span>
-                  </li>
-                ))}
+                {socialKeys.map((s) => {
+                  const href = settings[s.key];
+                  return (
+                    <li key={s.key}>
+                      {href ? (
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-sm text-white/70 transition-colors hover:text-white"
+                        >
+                          {s.label}
+                        </a>
+                      ) : (
+                        <span className="text-sm text-white/40">{s.label}</span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>
         </div>
 
         <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Masterminds Africa · Established 2024</p>
+          <p>{`© 2026 ${settings.brand_name} · Established ${settings.founded}`}</p>
           <p className="flex gap-6">
             <span>Privacy Policy</span>
             <span>Terms &amp; Conditions</span>
+            <Link to="/auth" className="transition-colors hover:text-white">
+              Admin
+            </Link>
           </p>
         </div>
       </div>
