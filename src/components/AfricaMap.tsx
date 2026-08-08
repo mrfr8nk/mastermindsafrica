@@ -1,74 +1,102 @@
 import { countries } from "@/data/site";
+import { AFRICA_VIEWBOX, africaPaths, africaPoints } from "@/data/africa-geo";
+import { Reveal } from "@/components/Reveal";
 
 export function AfricaMap() {
   return (
-    <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-      <div className="relative overflow-hidden rounded-[2rem] border border-border bg-white p-6">
-        <div className="absolute inset-0 grid-bg opacity-60" aria-hidden="true" />
-        <div className="relative aspect-[4/5] w-full">
+    <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+      <Reveal anim="zoom">
+        <div className="relative overflow-hidden rounded-[2rem] border border-border bg-white p-4 sm:p-8">
+          <div className="absolute inset-0 grid-bg opacity-60" aria-hidden="true" />
           <svg
-            viewBox="0 0 100 125"
-            className="size-full"
+            viewBox={AFRICA_VIEWBOX}
+            className="relative mx-auto h-auto w-full max-w-md"
             role="img"
-            aria-label="Outline map of Africa with example participating locations marked"
+            aria-label="Map of Africa with example participating countries marked"
           >
-            <path
-              d="M44 5c8 0 14 3 20 7 6 4 11 5 15 10 4 6 1 12-2 17-3 5-3 9-2 14 1 6 4 10 3 16-1 7-6 10-9 16-3 6-3 12-6 18-3 6-10 10-16 9-7-1-10-9-13-15-3-7-8-12-13-17-5-6-11-12-14-19-3-7-2-15-1-23 1-9 2-18 7-25 6-8 15-8 31-8z"
-              fill="var(--surface)"
-              stroke="var(--navy)"
-              strokeOpacity="0.35"
-              strokeWidth="0.6"
-            />
-            <g stroke="var(--brand-red)" strokeOpacity="0.45" strokeWidth="0.35" fill="none">
-              {countries.slice(0, 8).map((c, i) => {
-                const next = countries[(i + 1) % 8]!;
+            <g>
+              {africaPaths.map((c, i) => (
+                <path
+                  key={c.name}
+                  d={c.d}
+                  fill="var(--surface)"
+                  stroke="var(--navy)"
+                  strokeOpacity="0.35"
+                  strokeWidth="1"
+                  strokeLinejoin="round"
+                  className="[transition:fill_.35s_ease] hover:fill-[var(--brand-red-soft)]"
+                  style={{
+                    animation: `rise-in .6s cubic-bezier(.22,1,.36,1) both`,
+                    animationDelay: `${(i % 12) * 45}ms`,
+                  }}
+                >
+                  <title>{c.name}</title>
+                </path>
+              ))}
+            </g>
+
+            <g
+              stroke="var(--brand-red)"
+              strokeOpacity="0.5"
+              strokeWidth="1.6"
+              fill="none"
+              strokeDasharray="6 8"
+            >
+              {countries.slice(0, 7).map((c, i) => {
+                const a = africaPoints[c.name];
+                const b = africaPoints[countries[(i + 1) % 7]!.name];
+                if (!a || !b) return null;
                 return (
                   <line
                     key={c.code}
-                    x1={c.x}
-                    y1={c.y}
-                    x2={next.x}
-                    y2={next.y}
-                    strokeDasharray="1.5 2"
+                    x1={a.x}
+                    y1={a.y}
+                    x2={b.x}
+                    y2={b.y}
+                    style={{
+                      strokeDashoffset: 400,
+                      strokeDasharray: 400,
+                      animation: `draw-line 1.6s ease-out ${i * 180 + 400}ms forwards`,
+                    }}
                   />
                 );
               })}
             </g>
-            {countries.map((c, i) => (
-              <g key={c.code}>
-                <circle cx={c.x} cy={c.y} r="1.1" fill="var(--brand-red)" />
-                <circle cx={c.x} cy={c.y} r="1.1" fill="var(--brand-red)" opacity="0.4">
-                  <animate
-                    attributeName="r"
-                    values="1.1;4"
-                    dur="3s"
-                    begin={`${i * 0.25}s`}
-                    repeatCount="indefinite"
+
+            {countries.map((c, i) => {
+              const p = africaPoints[c.name];
+              if (!p) return null;
+              return (
+                <g key={c.code}>
+                  <circle
+                    cx={p.x}
+                    cy={p.y}
+                    r="6"
+                    fill="var(--brand-red)"
+                    style={{
+                      transformOrigin: `${p.x}px ${p.y}px`,
+                      animation: `dot-ping 3s ease-out ${i * 220}ms infinite`,
+                    }}
                   />
-                  <animate
-                    attributeName="opacity"
-                    values="0.4;0"
-                    dur="3s"
-                    begin={`${i * 0.25}s`}
-                    repeatCount="indefinite"
-                  />
-                </circle>
-              </g>
-            ))}
+                  <circle cx={p.x} cy={p.y} r="5.5" fill="var(--brand-red)" />
+                  <circle cx={p.x} cy={p.y} r="2" fill="#fff" />
+                  <title>{c.name}</title>
+                </g>
+              );
+            })}
           </svg>
         </div>
-      </div>
+      </Reveal>
 
       <div>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2">
-          {countries.map((c) => (
-            <li
-              key={c.code}
-              className="flex items-center gap-2.5 rounded-2xl border border-border bg-white px-4 py-3 text-sm font-bold text-navy transition-colors hover:border-navy/25"
-            >
-              <span className="size-2 shrink-0 rounded-full bg-brand-red" aria-hidden="true" />
-              <span className="truncate">{c.name}</span>
-            </li>
+          {countries.map((c, i) => (
+            <Reveal key={c.code} as="li" anim="right" delay={i * 55}>
+              <span className="flex items-center gap-2.5 rounded-2xl border border-border bg-white px-4 py-3 text-sm font-bold text-navy transition-all duration-300 hover:-translate-y-0.5 hover:border-navy/25 hover:shadow-soft">
+                <span className="size-2 shrink-0 rounded-full bg-brand-red" aria-hidden="true" />
+                <span className="truncate">{c.name}</span>
+              </span>
+            </Reveal>
           ))}
         </ul>
         <p className="mt-5 text-xs text-muted-foreground">

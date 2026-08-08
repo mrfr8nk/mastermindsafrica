@@ -1,6 +1,10 @@
-import { ArrowRight, Brain, Sparkles, Trophy } from "lucide-react";
+import { ArrowRight, Sparkles, Trophy } from "lucide-react";
 import { ActionLink } from "@/components/Action";
 import { RegisterDialog } from "@/components/RegisterDialog";
+import { Brandmark } from "@/components/Brandmark";
+import quiz from "@/assets/learners-quiz.jpg.asset.json";
+import debate from "@/assets/learners-debate.jpg.asset.json";
+import celebrate from "@/assets/learners-celebrate.jpg.asset.json";
 
 export function Hero() {
   return (
@@ -57,56 +61,50 @@ export function Hero() {
 function HeroVisual() {
   return (
     <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
-      <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-border bg-surface">
-        <div className="absolute inset-0 grid-bg opacity-70" aria-hidden="true" />
-        <svg
-          viewBox="0 0 400 400"
-          className="absolute inset-0 size-full"
-          role="img"
-          aria-label="Abstract map of Africa with connected competition nodes"
-        >
-          <path
-            d="M180 22c30 0 52 10 74 22 20 11 38 16 48 32 9 15 2 33-6 47-8 13-9 24-6 38 4 16 12 27 8 44-4 18-19 27-27 43-8 15-8 33-16 48-9 16-27 27-45 24-19-4-28-24-36-41-9-18-22-31-35-46-14-17-30-32-38-52-8-19-6-41-4-62 3-24 5-49 20-68 17-21 41-29 63-29z"
-            fill="none"
-            stroke="var(--navy)"
-            strokeOpacity="0.28"
-            strokeWidth="1.5"
+      <div className="grid grid-cols-5 grid-rows-5 gap-3 sm:gap-4">
+        <figure className="photo-frame col-span-3 row-span-3 overflow-hidden rounded-[1.75rem] border border-border shadow-soft">
+          <img
+            src={quiz.url}
+            alt="Students answering questions on a quiz competition stage"
+            width={1280}
+            height={960}
+            className="ken-burns size-full object-cover"
           />
-          <path
-            d="M180 22c30 0 52 10 74 22 20 11 38 16 48 32 9 15 2 33-6 47-8 13-9 24-6 38 4 16 12 27 8 44-4 18-19 27-27 43-8 15-8 33-16 48-9 16-27 27-45 24-19-4-28-24-36-41-9-18-22-31-35-46-14-17-30-32-38-52-8-19-6-41-4-62 3-24 5-49 20-68 17-21 41-29 63-29z"
-            fill="var(--navy)"
-            fillOpacity="0.03"
+        </figure>
+        <figure className="photo-frame col-span-2 row-span-2 overflow-hidden rounded-[1.5rem] border border-border shadow-soft">
+          <img
+            src={debate.url}
+            alt="A student speaking at a podium during a debate round"
+            width={1280}
+            height={960}
+            loading="lazy"
+            className="size-full object-cover"
           />
-          <g stroke="var(--brand-red)" strokeOpacity="0.5" strokeWidth="1" fill="none">
-            <path d="M150 120 L230 170" strokeDasharray="4 6" />
-            <path d="M230 170 L185 260" strokeDasharray="4 6" />
-            <path d="M150 120 L185 260" strokeDasharray="4 6" />
-            <path d="M230 170 L265 110" strokeDasharray="4 6" />
-          </g>
-          {[
-            [150, 120],
-            [230, 170],
-            [185, 260],
-            [265, 110],
-            [140, 205],
-          ].map(([cx, cy]) => (
-            <g key={`${cx}-${cy}`}>
-              <circle cx={cx} cy={cy} r="4" fill="var(--brand-red)" />
-              <circle cx={cx} cy={cy} r="4" fill="var(--brand-red)" opacity="0.35">
-                <animate attributeName="r" values="4;14" dur="3s" repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0.35;0" dur="3s" repeatCount="indefinite" />
-              </circle>
-            </g>
-          ))}
-        </svg>
+        </figure>
+        <figure className="photo-frame col-span-2 col-start-4 row-span-3 row-start-3 overflow-hidden rounded-[1.5rem] border border-border shadow-soft">
+          <img
+            src={celebrate.url}
+            alt="Students celebrating with a trophy after a competition"
+            width={1280}
+            height={960}
+            loading="lazy"
+            className="size-full object-cover"
+          />
+        </figure>
+        <div className="col-span-3 row-start-4 row-span-2 flex flex-col justify-center rounded-[1.5rem] bg-navy px-6 py-5 text-white shadow-lift">
+          <Brandmark invert className="size-9" />
+          <p className="mt-3 text-[0.62rem] leading-relaxed font-extrabold tracking-[0.26em]">
+            THINK · COMPETE · LEAD
+          </p>
+        </div>
       </div>
 
-      <div className="float-soft absolute -top-6 -left-2 w-52 rounded-2xl border border-border bg-white p-4 shadow-soft sm:-left-8">
+      <div className="float-soft absolute -top-6 -left-3 hidden w-52 rounded-2xl border border-border bg-white p-4 shadow-soft sm:block">
         <div className="flex items-center justify-between">
           <p className="text-[0.58rem] font-extrabold tracking-[0.18em] text-navy uppercase">
             Masterminds Africa
           </p>
-          <span className="text-[0.58rem] font-extrabold text-brand-red">2024 →</span>
+          <span className="text-[0.58rem] font-extrabold text-brand-red">2026 →</span>
         </div>
         <div className="mt-3 space-y-1.5">
           {["Ideas", "Knowledge", "Leadership"].map((t) => (
@@ -119,7 +117,7 @@ function HeroVisual() {
       </div>
 
       <div
-        className="float-soft absolute -right-2 bottom-16 w-56 rounded-2xl border border-border bg-white p-4 shadow-soft sm:-right-6"
+        className="float-soft absolute -right-3 -bottom-8 hidden w-56 rounded-2xl border border-border bg-white p-4 shadow-lift sm:block"
         style={{ animationDelay: "1.2s" }}
       >
         <p className="text-[0.58rem] font-extrabold tracking-[0.18em] text-muted-foreground uppercase">
@@ -131,20 +129,6 @@ function HeroVisual() {
         </p>
         <p className="mt-3 flex items-center gap-1.5 text-xs font-extrabold text-brand-red">
           REGISTER <ArrowRight className="size-3" aria-hidden="true" />
-        </p>
-      </div>
-
-      <div
-        className="float-soft absolute -bottom-6 left-6 rounded-2xl bg-navy px-5 py-4 text-white shadow-lift"
-        style={{ animationDelay: "0.6s" }}
-      >
-        <Brain className="size-4 text-brand-red" aria-hidden="true" />
-        <p className="mt-2 text-[0.6rem] leading-relaxed font-extrabold tracking-[0.22em]">
-          THINK
-          <br />
-          COMPETE
-          <br />
-          LEAD
         </p>
       </div>
     </div>
