@@ -134,21 +134,29 @@ function Home() {
             </p>
           </div>
           <div className="border-l-2 border-brand-red pl-7 lg:pl-10">
-            <h3 className="text-3xl font-extrabold text-navy sm:text-4xl">
-              A NEW GENERATION OF AFRICAN THINKERS.
-            </h3>
-            <p className="mt-6 text-base text-muted-foreground sm:text-lg">
-              Established in 2025, Masterminds Africa was created around a simple idea: young people
-              deserve spaces where their knowledge, ideas, creativity and voices can be challenged
-              and celebrated.
-            </p>
-            <p className="mt-4 text-base text-muted-foreground sm:text-lg">
-              Through competitions and intellectual experiences, we aim to help participants develop
-              confidence, critical thinking, communication skills and the courage to lead.
-            </p>
-            <TextArrowLink to="/about" className="mt-8">
-              Read our story
-            </TextArrowLink>
+            <TextReveal
+              as="h3"
+              text="A NEW GENERATION OF AFRICAN THINKERS."
+              className="text-3xl font-extrabold text-navy sm:text-4xl"
+            />
+            <Reveal anim="up" delay={220}>
+              <p className="mt-6 text-base text-muted-foreground sm:text-lg">
+                Established in 2025, Masterminds Africa was created around a simple idea: young
+                people deserve spaces where their knowledge, ideas, creativity and voices can be
+                challenged and celebrated.
+              </p>
+            </Reveal>
+            <Reveal anim="up" delay={380}>
+              <p className="mt-4 text-base text-muted-foreground sm:text-lg">
+                Through competitions and intellectual experiences, we aim to help participants
+                develop confidence, critical thinking, communication skills and the courage to lead.
+              </p>
+            </Reveal>
+            <Reveal anim="fade" delay={540}>
+              <TextArrowLink to="/about" className="mt-8">
+                Read our story
+              </TextArrowLink>
+            </Reveal>
           </div>
         </div>
 
