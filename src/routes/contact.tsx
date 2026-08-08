@@ -2,8 +2,11 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { CheckCircle2, Mail } from "lucide-react";
+import { toast } from "sonner";
 import { PageHeader } from "@/components/PageHeader";
-import { BRAND } from "@/data/site";
+import { supabase } from "@/integrations/supabase/client";
+import { useSiteSettings } from "@/hooks/useContent";
+
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
