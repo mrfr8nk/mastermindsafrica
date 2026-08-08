@@ -97,11 +97,37 @@ function ContactPage() {
             <p className="mt-5 text-[0.6rem] font-extrabold tracking-[0.2em] text-muted-foreground uppercase">
               Email
             </p>
-            <p className="text-lg font-extrabold break-all text-navy">{BRAND.email}</p>
+            <a
+              href={`mailto:${settings.email}`}
+              className="text-lg font-extrabold break-all text-navy underline-offset-4 hover:underline"
+            >
+              {settings.email}
+            </a>
+            {settings.phone ? (
+              <>
+                <p className="mt-6 text-[0.6rem] font-extrabold tracking-[0.2em] text-muted-foreground uppercase">
+                  Phone
+                </p>
+                <a href={`tel:${settings.phone}`} className="text-lg font-extrabold text-navy">
+                  {settings.phone}
+                </a>
+              </>
+            ) : null}
+            {settings.address || settings.city ? (
+              <>
+                <p className="mt-6 text-[0.6rem] font-extrabold tracking-[0.2em] text-muted-foreground uppercase">
+                  Address
+                </p>
+                <p className="text-base font-semibold text-navy">
+                  {[settings.address, settings.city, settings.country].filter(Boolean).join(", ")}
+                </p>
+              </>
+            ) : null}
             <p className="mt-8 text-sm text-muted-foreground">
-              Established {BRAND.founded}. Enquiries are answered by the Masterminds Africa team.
+              Established {settings.founded}. Enquiries are answered by the Masterminds Africa team.
             </p>
           </div>
+
 
           {sent ? (
             <div className="rounded-3xl border border-border bg-white p-10 text-center">
