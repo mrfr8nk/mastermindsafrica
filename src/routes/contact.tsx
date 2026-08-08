@@ -49,7 +49,7 @@ function ContactPage() {
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget).entries());
     const parsed = schema.safeParse(data);
@@ -60,8 +60,22 @@ function ContactPage() {
       return;
     }
     setErrors({});
+    setSending(true);
+    const v = parsed.data;
+    const { error } = await supabase.from("contact_messages").insert({
+      name: v.name,
+      email: v.email,
+      subject: v.organisation ? `${v.subject} — ${v.organisation}` : v.subject,
+      message: v.message,
+    });
+    setSending(false);
+    if (error) {
+      toast.error("We couldn't send that — please try again.");
+      return;
+    }
     setSent(true);
   }
+
 
   return (
     <>

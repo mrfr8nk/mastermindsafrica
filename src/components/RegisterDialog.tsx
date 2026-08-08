@@ -39,6 +39,8 @@ export function RegisterDialog({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "submitting" | "done">("idle");
+  const competitions = useCompetitions();
+
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
