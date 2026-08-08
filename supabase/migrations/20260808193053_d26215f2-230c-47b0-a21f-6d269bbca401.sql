@@ -1,0 +1,1 @@
+UPDATE public.site_settings SET founded = '2025' WHERE id = 1;
