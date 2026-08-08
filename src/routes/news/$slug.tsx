@@ -2,6 +2,8 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PageHeader } from "@/components/PageHeader";
 import { TextArrowLink } from "@/components/Action";
 import { news } from "@/data/site";
+import { useNews } from "@/hooks/useContent";
+
 import type { NewsArticle } from "@/types";
 
 export const Route = createFileRoute("/news/$slug")({
@@ -34,7 +36,11 @@ export const Route = createFileRoute("/news/$slug")({
 });
 
 function NewsDetail() {
-  const { article } = Route.useLoaderData();
+  const { article: fallback } = Route.useLoaderData();
+  const params = Route.useParams();
+  const live = useNews();
+  const article = live.find((n) => n.slug === params.slug) ?? fallback;
+
 
   return (
     <>
