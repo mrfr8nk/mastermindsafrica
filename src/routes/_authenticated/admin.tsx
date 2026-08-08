@@ -11,12 +11,14 @@ import {
   Settings,
   Trophy,
   Users,
+  ShieldCheck,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuthSession } from "@/hooks/useAuthSession";
 import { CollectionManager, type FieldDef } from "@/components/admin/CollectionManager";
 import { SettingsForm } from "@/components/admin/SettingsForm";
 import { Inbox } from "@/components/admin/Inbox";
+import { AdminUsers } from "@/components/admin/AdminUsers";
 import { Brandmark } from "@/components/Brandmark";
 import { cn } from "@/lib/utils";
 
@@ -114,6 +116,7 @@ const tabs = [
   { id: "results", label: "Results", icon: Users },
   { id: "registrations", label: "Registrations", icon: InboxIcon },
   { id: "messages", label: "Messages", icon: Mail },
+  { id: "admins", label: "Administrators", icon: ShieldCheck },
 ] as const;
 
 type TabId = (typeof tabs)[number]["id"];
@@ -267,6 +270,7 @@ function AdminPage() {
                 metaKeys={["email", "subject"]}
               />
             ) : null}
+            {tab === "admins" ? <AdminUsers currentEmail={session?.user.email} /> : null}
           </div>
         </div>
       </div>
