@@ -353,6 +353,33 @@
   }
 }
 
+/* ---------- CTA photo strip ---------- */
+.cta-photos .cta-photo {
+  opacity: 0;
+  transform: translateY(48px) scale(0.82) rotate(-5deg);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-photos .cta-photo:nth-child(even) {
+  transform: translateY(48px) scale(0.82) rotate(5deg);
+}
+
+.cta-photos[data-shown="true"] .cta-photo {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotate(0deg);
+}
+
+.cta-photo-inner {
+  animation: float-soft 7s ease-in-out infinite;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-photo:hover .cta-photo-inner {
+  transform: scale(1.08) rotate(2deg);
+}
+
 /* ---------- Word-by-word headline reveal ---------- */
 .word-reveal-word {
   display: inline-block;
@@ -389,6 +416,11 @@
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
+  }
+
+  .cta-photos .cta-photo {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .word-reveal-word > span {
