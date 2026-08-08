@@ -14,16 +14,396 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      competitions: {
+        Row: {
+          created_at: string
+          description: string
+          format: string[]
+          icon: string
+          id: string
+          name: string
+          published: boolean
+          skills: string[]
+          slug: string
+          sort_order: number
+          tagline: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string
+          format?: string[]
+          icon?: string
+          id?: string
+          name: string
+          published?: boolean
+          skills?: string[]
+          slug: string
+          sort_order?: number
+          tagline?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          format?: string[]
+          icon?: string
+          id?: string
+          name?: string
+          published?: boolean
+          skills?: string[]
+          slug?: string
+          sort_order?: number
+          tagline?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      contact_messages: {
+        Row: {
+          created_at: string
+          email: string
+          handled: boolean
+          id: string
+          message: string
+          name: string
+          subject: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          handled?: boolean
+          id?: string
+          message?: string
+          name: string
+          subject?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          handled?: boolean
+          id?: string
+          message?: string
+          name?: string
+          subject?: string
+        }
+        Relationships: []
+      }
+      events: {
+        Row: {
+          city: string
+          competition: string
+          competition_label: string
+          country: string
+          created_at: string
+          day: string
+          id: string
+          month: string
+          published: boolean
+          slug: string
+          sort_order: number
+          status: string
+          summary: string
+          title: string
+          updated_at: string
+          year: string
+        }
+        Insert: {
+          city?: string
+          competition?: string
+          competition_label?: string
+          country?: string
+          created_at?: string
+          day?: string
+          id?: string
+          month?: string
+          published?: boolean
+          slug: string
+          sort_order?: number
+          status?: string
+          summary?: string
+          title: string
+          updated_at?: string
+          year?: string
+        }
+        Update: {
+          city?: string
+          competition?: string
+          competition_label?: string
+          country?: string
+          created_at?: string
+          day?: string
+          id?: string
+          month?: string
+          published?: boolean
+          slug?: string
+          sort_order?: number
+          status?: string
+          summary?: string
+          title?: string
+          updated_at?: string
+          year?: string
+        }
+        Relationships: []
+      }
+      gallery_images: {
+        Row: {
+          alt_text: string
+          caption: string
+          created_at: string
+          id: string
+          image_url: string
+          published: boolean
+          sort_order: number
+        }
+        Insert: {
+          alt_text?: string
+          caption?: string
+          created_at?: string
+          id?: string
+          image_url: string
+          published?: boolean
+          sort_order?: number
+        }
+        Update: {
+          alt_text?: string
+          caption?: string
+          created_at?: string
+          id?: string
+          image_url?: string
+          published?: boolean
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      news: {
+        Row: {
+          body: string
+          category: string
+          cover_url: string | null
+          created_at: string
+          date_label: string
+          excerpt: string
+          id: string
+          published: boolean
+          reading_time: string
+          slug: string
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          body?: string
+          category?: string
+          cover_url?: string | null
+          created_at?: string
+          date_label?: string
+          excerpt?: string
+          id?: string
+          published?: boolean
+          reading_time?: string
+          slug: string
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          category?: string
+          cover_url?: string | null
+          created_at?: string
+          date_label?: string
+          excerpt?: string
+          id?: string
+          published?: boolean
+          reading_time?: string
+          slug?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      registrations: {
+        Row: {
+          city: string
+          competition_interest: string
+          contact_person: string
+          country: string
+          created_at: string
+          email: string
+          handled: boolean
+          id: string
+          message: string
+          number_of_students: string
+          phone: string
+          school_name: string
+          school_type: string
+        }
+        Insert: {
+          city?: string
+          competition_interest?: string
+          contact_person?: string
+          country?: string
+          created_at?: string
+          email: string
+          handled?: boolean
+          id?: string
+          message?: string
+          number_of_students?: string
+          phone?: string
+          school_name: string
+          school_type?: string
+        }
+        Update: {
+          city?: string
+          competition_interest?: string
+          contact_person?: string
+          country?: string
+          created_at?: string
+          email?: string
+          handled?: boolean
+          id?: string
+          message?: string
+          number_of_students?: string
+          phone?: string
+          school_name?: string
+          school_type?: string
+        }
+        Relationships: []
+      }
+      results: {
+        Row: {
+          category: string
+          competition: string
+          created_at: string
+          detail: string
+          id: string
+          name: string
+          points: number
+          rank: number
+          updated_at: string
+        }
+        Insert: {
+          category?: string
+          competition?: string
+          created_at?: string
+          detail?: string
+          id?: string
+          name: string
+          points?: number
+          rank?: number
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          competition?: string
+          created_at?: string
+          detail?: string
+          id?: string
+          name?: string
+          points?: number
+          rank?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          address: string
+          brand_name: string
+          city: string
+          country: string
+          email: string
+          facebook: string
+          founded: string
+          id: number
+          instagram: string
+          linkedin: string
+          phone: string
+          positioning: string
+          statement: string
+          twitter: string
+          updated_at: string
+          whatsapp: string
+          youtube: string
+        }
+        Insert: {
+          address?: string
+          brand_name?: string
+          city?: string
+          country?: string
+          email?: string
+          facebook?: string
+          founded?: string
+          id?: number
+          instagram?: string
+          linkedin?: string
+          phone?: string
+          positioning?: string
+          statement?: string
+          twitter?: string
+          updated_at?: string
+          whatsapp?: string
+          youtube?: string
+        }
+        Update: {
+          address?: string
+          brand_name?: string
+          city?: string
+          country?: string
+          email?: string
+          facebook?: string
+          founded?: string
+          id?: number
+          instagram?: string
+          linkedin?: string
+          phone?: string
+          positioning?: string
+          statement?: string
+          twitter?: string
+          updated_at?: string
+          whatsapp?: string
+          youtube?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "editor" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +530,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "editor", "user"],
+    },
   },
 } as const
