@@ -17,7 +17,7 @@ export function Hero() {
       <div className="container-wide relative grid items-center gap-16 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
         <div className="rise-in">
           <p className="eyebrow">
-            <span className="size-1.5 rounded-full bg-brand-red" /> Established 2024
+            <span className="size-1.5 rounded-full bg-brand-red" /> Established 2025
           </p>
           <h1 className="mt-6 text-[2.6rem] leading-[0.98] font-extrabold text-navy sm:text-6xl lg:text-[5.4rem]">
             WHERE GREAT
