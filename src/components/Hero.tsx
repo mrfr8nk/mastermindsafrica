@@ -135,38 +135,50 @@ function HeroVisual() {
 
       </div>
 
-      <div className="float-soft absolute -top-6 -left-3 hidden w-52 rounded-2xl border border-border bg-white p-4 shadow-soft sm:block">
-        <div className="flex items-center justify-between">
-          <p className="text-[0.58rem] font-extrabold tracking-[0.18em] text-navy uppercase">
-            Masterminds Africa
-          </p>
-          <span className="text-[0.58rem] font-extrabold text-brand-red">2026 →</span>
-        </div>
-        <div className="mt-3 space-y-1.5">
-          {["Ideas", "Knowledge", "Leadership"].map((t) => (
-            <p key={t} className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-              <Sparkles className="size-3 text-brand-red" aria-hidden="true" />
-              {t}
+      <div className="hero-pop absolute -top-6 -left-3 hidden sm:block" style={{ animationDelay: "0.95s" }}>
+        <div className="float-soft w-52 rounded-2xl border border-border bg-white p-4 shadow-soft">
+          <div className="flex items-center justify-between">
+            <p className="text-[0.58rem] font-extrabold tracking-[0.18em] text-navy uppercase">
+              Masterminds Africa
             </p>
-          ))}
+            <span className="text-[0.58rem] font-extrabold text-brand-red">2026 →</span>
+          </div>
+          <div className="mt-3 space-y-1.5">
+            {["Ideas", "Knowledge", "Leadership"].map((t, i) => (
+              <p
+                key={t}
+                className="rise-in flex items-center gap-2 text-xs font-semibold text-muted-foreground"
+                style={{ animationDelay: `${1.1 + i * 0.1}s` }}
+              >
+                <Sparkles className="size-3 text-brand-red" aria-hidden="true" />
+                {t}
+              </p>
+            ))}
+          </div>
         </div>
       </div>
 
       <div
-        className="float-soft absolute -right-3 -bottom-8 hidden w-56 rounded-2xl border border-border bg-white p-4 shadow-lift sm:block"
-        style={{ animationDelay: "1.2s" }}
+        className="hero-pop absolute -right-3 -bottom-8 hidden sm:block"
+        style={{ animationDelay: "1.15s" }}
       >
-        <p className="text-[0.58rem] font-extrabold tracking-[0.18em] text-muted-foreground uppercase">
-          Next Event
-        </p>
-        <p className="mt-1 flex items-center gap-2 text-base font-extrabold text-navy">
-          <Trophy className="size-4 text-brand-red" aria-hidden="true" />
-          Quiz Championship
-        </p>
-        <p className="mt-3 flex items-center gap-1.5 text-xs font-extrabold text-brand-red">
-          REGISTER <ArrowRight className="size-3" aria-hidden="true" />
-        </p>
+        <div
+          className="float-soft w-56 rounded-2xl border border-border bg-white p-4 shadow-lift"
+          style={{ animationDelay: "1.2s" }}
+        >
+          <p className="text-[0.58rem] font-extrabold tracking-[0.18em] text-muted-foreground uppercase">
+            Next Event
+          </p>
+          <p className="mt-1 flex items-center gap-2 text-base font-extrabold text-navy">
+            <Trophy className="size-4 text-brand-red" aria-hidden="true" />
+            Quiz Championship
+          </p>
+          <p className="mt-3 flex items-center gap-1.5 text-xs font-extrabold text-brand-red">
+            REGISTER <ArrowRight className="size-3" aria-hidden="true" />
+          </p>
+        </div>
       </div>
+
     </div>
   );
 }
