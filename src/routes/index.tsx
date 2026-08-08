@@ -102,8 +102,8 @@ function Home() {
       {/* Trust strip */}
       <section className="border-b border-border bg-surface">
         <div className="container-wide grid gap-10 py-14 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-          <div>
-            <p className="eyebrow">Established in 2024</p>
+      <div>
+            <p className="eyebrow">Established in 2025</p>
             <p className="mt-4 max-w-md text-xl font-extrabold text-navy sm:text-2xl">
               “Created with a vision to give Africa&apos;s young minds a bigger stage.”
             </p>
