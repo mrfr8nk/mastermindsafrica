@@ -598,12 +598,19 @@ function Home() {
             </div>
           </Reveal>
 
-          <div className="mt-14 flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+          <Reveal
+            anim="fade"
+            className="cta-photos mt-14 flex flex-wrap items-center justify-center gap-4 sm:gap-6"
+          >
             {fallbackGallery.map((g, i) => (
-              <Reveal key={g.id} anim="zoom" delay={700 + i * 130}>
+              <div
+                key={g.id}
+                className="cta-photo"
+                style={{ transitionDelay: `${120 + i * 140}ms` }}
+              >
                 <div
-                  className="photo-frame float-soft size-24 overflow-hidden rounded-2xl border border-white/15 shadow-lift sm:size-32 lg:size-36"
-                  style={{ animationDelay: `${i * 0.6}s` }}
+                  className="cta-photo-inner photo-frame size-24 overflow-hidden rounded-2xl border border-white/15 shadow-lift sm:size-32 lg:size-36"
+                  style={{ animationDelay: `${i * 0.7}s` }}
                 >
                   <img
                     src={g.image_url}
@@ -612,9 +619,9 @@ function Home() {
                     className="ken-burns size-full object-cover"
                   />
                 </div>
-              </Reveal>
+              </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </Reveal>
     </>
