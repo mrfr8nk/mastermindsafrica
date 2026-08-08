@@ -85,7 +85,10 @@ function HeroVisual() {
   return (
     <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
       <div className="grid grid-cols-5 grid-rows-5 gap-3 sm:gap-4">
-        <figure className="photo-frame col-span-3 row-span-3 overflow-hidden rounded-[1.75rem] border border-border shadow-soft">
+        <figure
+          className="photo-frame hero-tile col-span-3 row-span-3 overflow-hidden rounded-[1.75rem] border border-border shadow-soft"
+          style={{ animationDelay: "0.2s" }}
+        >
           <img
             src={quiz.url}
             alt="Students answering questions on a quiz competition stage"
@@ -94,32 +97,42 @@ function HeroVisual() {
             className="ken-burns size-full object-cover"
           />
         </figure>
-        <figure className="photo-frame col-span-2 row-span-2 overflow-hidden rounded-[1.5rem] border border-border shadow-soft">
+        <figure
+          className="photo-frame hero-tile col-span-2 row-span-2 overflow-hidden rounded-[1.5rem] border border-border shadow-soft"
+          style={{ animationDelay: "0.38s" }}
+        >
           <img
             src={debate.url}
             alt="A student speaking at a podium during a debate round"
             width={1280}
             height={960}
             loading="lazy"
-            className="size-full object-cover"
+            className="ken-burns size-full object-cover"
           />
         </figure>
-        <figure className="photo-frame col-span-2 col-start-4 row-span-3 row-start-3 overflow-hidden rounded-[1.5rem] border border-border shadow-soft">
+        <figure
+          className="photo-frame hero-tile col-span-2 col-start-4 row-span-3 row-start-3 overflow-hidden rounded-[1.5rem] border border-border shadow-soft"
+          style={{ animationDelay: "0.56s" }}
+        >
           <img
             src={celebrate.url}
             alt="Students celebrating with a trophy after a competition"
             width={1280}
             height={960}
             loading="lazy"
-            className="size-full object-cover"
+            className="ken-burns size-full object-cover"
           />
         </figure>
-        <div className="col-span-3 row-start-4 row-span-2 flex flex-col justify-center rounded-[1.5rem] bg-navy px-6 py-5 text-white shadow-lift">
+        <div
+          className="hero-tile col-span-3 row-start-4 row-span-2 flex flex-col justify-center rounded-[1.5rem] bg-navy px-6 py-5 text-white shadow-lift"
+          style={{ animationDelay: "0.74s" }}
+        >
           <Brandmark invert className="size-9" />
           <p className="mt-3 text-[0.62rem] leading-relaxed font-extrabold tracking-[0.26em]">
             THINK · COMPETE · LEAD
           </p>
         </div>
+
       </div>
 
       <div className="float-soft absolute -top-6 -left-3 hidden w-52 rounded-2xl border border-border bg-white p-4 shadow-soft sm:block">
