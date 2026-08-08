@@ -555,7 +555,7 @@ function Home() {
       </section>
 
       {/* Final CTA */}
-      <section className="relative overflow-hidden bg-navy py-24 lg:py-32">
+      <Reveal as="section" anim="clip" className="relative overflow-hidden bg-navy py-24 lg:py-32">
         <div className="absolute inset-0 grid-bg-dark opacity-40" aria-hidden="true" />
         <div
           className="absolute top-1/2 left-1/2 size-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-red/12 blur-3xl"
@@ -581,7 +581,7 @@ function Home() {
             </RegisterDialog>
           </div>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }
