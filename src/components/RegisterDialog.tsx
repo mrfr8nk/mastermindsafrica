@@ -9,7 +9,11 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { competitions, countries } from "@/data/site";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { countries } from "@/data/site";
+import { useCompetitions } from "@/hooks/useContent";
+
 
 const schema = z.object({
   schoolName: z.string().trim().min(2, "School name is required").max(120),
@@ -36,7 +40,7 @@ export function RegisterDialog({ children }: { children: ReactNode }) {
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "submitting" | "done">("idle");
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget).entries());
     const parsed = schema.safeParse(data);
@@ -50,9 +54,27 @@ export function RegisterDialog({ children }: { children: ReactNode }) {
     }
     setErrors({});
     setState("submitting");
-    // No backend connected yet — the payload is intentionally not sent anywhere.
-    window.setTimeout(() => setState("done"), 700);
+    const v = parsed.data;
+    const { error } = await supabase.from("registrations").insert({
+      school_name: v.schoolName,
+      country: v.country,
+      city: v.city,
+      school_type: v.schoolType,
+      contact_person: v.contactPerson,
+      email: v.email,
+      phone: v.phone,
+      competition_interest: v.competitionInterest,
+      number_of_students: v.numberOfStudents,
+      message: v.message ?? "",
+    });
+    if (error) {
+      toast.error("We couldn't send that — please try again.");
+      setState("idle");
+      return;
+    }
+    setState("done");
   }
+
 
   function onOpenChange(next: boolean) {
     setOpen(next);
