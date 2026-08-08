@@ -26,6 +26,7 @@ import { howItWorks, impact, partners, testimonials } from "@/data/site";
 import { useCompetitions, useEvents, useGallery, useNews } from "@/hooks/useContent";
 import { Parallax } from "@/components/motion/Parallax";
 import { TiltCard } from "@/components/motion/TiltCard";
+import { TextReveal } from "@/components/motion/TextReveal";
 import quizImg from "@/assets/learners-quiz.jpg.asset.json";
 import debateImg from "@/assets/learners-debate.jpg.asset.json";
 import writeImg from "@/assets/learners-write.jpg.asset.json";
@@ -596,6 +597,24 @@ function Home() {
               </RegisterDialog>
             </div>
           </Reveal>
+
+          <div className="mt-14 flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+            {fallbackGallery.map((g, i) => (
+              <Reveal key={g.id} anim="zoom" delay={700 + i * 130}>
+                <div
+                  className="photo-frame float-soft size-24 overflow-hidden rounded-2xl border border-white/15 shadow-lift sm:size-32 lg:size-36"
+                  style={{ animationDelay: `${i * 0.6}s` }}
+                >
+                  <img
+                    src={g.image_url}
+                    alt={g.alt_text}
+                    loading="lazy"
+                    className="ken-burns size-full object-cover"
+                  />
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </Reveal>
     </>
