@@ -19,8 +19,21 @@ import { ActionLink, TextArrowLink } from "@/components/Action";
 import { RegisterDialog } from "@/components/RegisterDialog";
 import { AfricaMap } from "@/components/AfricaMap";
 import { LeaderboardTable } from "@/components/LeaderboardTable";
+import { Reveal } from "@/components/Reveal";
+import { Brandmark } from "@/components/Brandmark";
 import { CompetitionCard, EventCard, NewsCard, StatCard, TestimonialCard } from "@/components/cards";
 import { competitions, events, howItWorks, impact, news, partners, testimonials } from "@/data/site";
+import quizImg from "@/assets/learners-quiz.jpg.asset.json";
+import debateImg from "@/assets/learners-debate.jpg.asset.json";
+import writeImg from "@/assets/learners-write.jpg.asset.json";
+import celebrateImg from "@/assets/learners-celebrate.jpg.asset.json";
+
+const gallery = [
+  { src: quizImg.url, alt: "Students competing in a quiz round", caption: "Quiz rounds" },
+  { src: debateImg.url, alt: "A student speaking at a debate podium", caption: "Debate & speaking" },
+  { src: writeImg.url, alt: "Students writing an academic olympiad paper", caption: "Written qualifiers" },
+  { src: celebrateImg.url, alt: "Students celebrating with a trophy", caption: "Championship day" },
+];
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -173,12 +186,12 @@ function Home() {
           />
           <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
             {whyBlocks.map((b, i) => (
-              <div key={b.title} className="group bg-white p-8">
+              <Reveal key={b.title} anim="up" delay={i * 100} className="group bg-white p-8">
                 <span
                   className={
                     i % 2 === 0
-                      ? "flex size-11 items-center justify-center rounded-xl bg-navy text-white"
-                      : "flex size-11 items-center justify-center rounded-xl bg-brand-red-soft text-brand-red"
+                      ? "flex size-11 items-center justify-center rounded-xl bg-navy text-white transition-transform duration-300 group-hover:scale-110"
+                      : "flex size-11 items-center justify-center rounded-xl bg-brand-red-soft text-brand-red transition-transform duration-300 group-hover:scale-110"
                   }
                 >
                   <b.icon className="size-5" aria-hidden="true" />
@@ -187,11 +200,48 @@ function Home() {
                   {b.title}
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">{b.body}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
+
+      {/* Learners in action */}
+      <section className="border-b border-border py-20 lg:py-28">
+        <div className="container-wide">
+          <Reveal anim="up">
+            <SectionHeader
+              eyebrow="In Action"
+              title="LEARNERS TAKING THE STAGE."
+              description="Real moments from the rounds — thinking hard, speaking up and celebrating together."
+            />
+          </Reveal>
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {gallery.map((g, i) => (
+              <Reveal key={g.src} anim="zoom" delay={i * 110}>
+                <figure className="photo-frame group relative aspect-4/5 overflow-hidden rounded-[1.5rem] border border-border">
+                  <img
+                    src={g.src}
+                    alt={g.alt}
+                    width={1280}
+                    height={960}
+                    loading="lazy"
+                    className="size-full object-cover"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/10 to-transparent opacity-90 transition-opacity duration-500 group-hover:opacity-100"
+                    aria-hidden="true"
+                  />
+                  <figcaption className="absolute inset-x-0 bottom-0 translate-y-1 p-5 text-[0.68rem] font-extrabold tracking-[0.2em] text-white uppercase transition-transform duration-500 group-hover:translate-y-0">
+                    {g.caption}
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
 
       {/* Competitions */}
       <section className="border-b border-border py-20 lg:py-28">
@@ -203,8 +253,10 @@ function Home() {
             description="Explore competitions designed to challenge knowledge, creativity, communication and strategic thinking."
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {competitions.map((c) => (
-              <CompetitionCard key={c.slug} competition={c} />
+            {competitions.map((c, i) => (
+              <Reveal key={c.slug} anim="up" delay={(i % 3) * 110}>
+                <CompetitionCard competition={c} />
+              </Reveal>
             ))}
           </div>
         </div>
@@ -254,15 +306,15 @@ function Home() {
         <div className="container-wide">
           <SectionHeader index="04" eyebrow="The Experience" title="FROM CLASSROOM TO CHAMPIONSHIP." />
           <ol className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-border bg-border md:grid-cols-5">
-            {howItWorks.map((s) => (
-              <li key={s.step} className="group relative bg-white p-7">
+            {howItWorks.map((s, i) => (
+              <Reveal key={s.step} as="li" anim="left" delay={i * 110} className="group relative bg-white p-7">
                 <span className="absolute top-0 left-0 h-[3px] w-full scale-x-0 bg-brand-red transition-transform duration-300 group-hover:scale-x-100" />
                 <span className="text-3xl font-extrabold text-brand-red tabular-nums">{s.step}</span>
                 <h3 className="mt-5 text-base font-extrabold tracking-[0.14em] text-navy">
                   {s.title.toUpperCase()}
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">{s.body}</p>
-              </li>
+              </Reveal>
             ))}
           </ol>
         </div>
@@ -402,8 +454,10 @@ function Home() {
             <TextArrowLink to="/events">All events</TextArrowLink>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {events.slice(0, 3).map((e) => (
-              <EventCard key={e.slug} event={e} />
+            {events.slice(0, 3).map((e, i) => (
+              <Reveal key={e.slug} anim="up" delay={i * 110}>
+                <EventCard event={e} />
+              </Reveal>
             ))}
           </div>
         </div>
@@ -414,8 +468,10 @@ function Home() {
         <div className="container-wide">
           <SectionHeader eyebrow="News & Stories" title="FROM THE MASTERMINDS COMMUNITY." />
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {news.map((a) => (
-              <NewsCard key={a.slug} article={a} />
+            {news.map((a, i) => (
+              <Reveal key={a.slug} anim="up" delay={i * 110}>
+                <NewsCard article={a} />
+              </Reveal>
             ))}
           </div>
         </div>
@@ -426,8 +482,10 @@ function Home() {
         <div className="container-wide">
           <SectionHeader eyebrow="Student & School Voices" title="THEIR VOICES. THEIR JOURNEYS." />
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {testimonials.map((t) => (
-              <TestimonialCard key={t.quote} testimonial={t} />
+            {testimonials.map((t, i) => (
+              <Reveal key={t.quote} anim="up" delay={i * 120}>
+                <TestimonialCard testimonial={t} />
+              </Reveal>
             ))}
           </div>
         </div>
@@ -459,23 +517,24 @@ function Home() {
         <div className="container-wide">
           <SectionHeader index="06" eyebrow="The Future" title="GET INVOLVED." />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {involvement.map((c) => (
-              <Link
-                key={c.title}
-                to={c.to}
-                className="group rounded-3xl border border-border bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
-              >
-                <span className="flex size-11 items-center justify-center rounded-xl bg-secondary text-navy transition-colors group-hover:bg-brand-red-soft group-hover:text-brand-red">
-                  <c.icon className="size-5" aria-hidden="true" />
-                </span>
-                <h3 className="mt-6 text-lg font-extrabold tracking-[0.1em] text-navy uppercase">
-                  {c.title}
-                </h3>
-                <p className="mt-2 text-sm text-muted-foreground">{c.body}</p>
-                <span className="mt-6 block text-sm font-bold text-navy transition-colors group-hover:text-brand-red">
-                  {c.cta} →
-                </span>
-              </Link>
+            {involvement.map((c, i) => (
+              <Reveal key={c.title} anim="up" delay={i * 100}>
+                <Link
+                  to={c.to}
+                  className="group block h-full rounded-3xl border border-border bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+                >
+                  <span className="flex size-11 items-center justify-center rounded-xl bg-secondary text-navy transition-colors group-hover:bg-brand-red-soft group-hover:text-brand-red">
+                    <c.icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-6 text-lg font-extrabold tracking-[0.1em] text-navy uppercase">
+                    {c.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{c.body}</p>
+                  <span className="mt-6 block text-sm font-bold text-navy transition-colors group-hover:text-brand-red">
+                    {c.cta} →
+                  </span>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
