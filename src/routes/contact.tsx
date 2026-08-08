@@ -170,9 +170,11 @@ function ContactPage() {
               <div className="sm:col-span-2">
                 <button
                   type="submit"
-                  className="inline-flex h-13 items-center justify-center rounded-full bg-brand-red px-8 text-[0.95rem] font-bold text-white transition-all hover:bg-brand-red/90 hover:shadow-lift"
+                  disabled={sending}
+                  className="inline-flex h-13 items-center justify-center rounded-full bg-brand-red px-8 text-[0.95rem] font-bold text-white transition-all hover:bg-brand-red/90 hover:shadow-lift disabled:opacity-60"
                 >
-                  Send Message
+                  {sending ? "Sending…" : "Send Message"}
+
                 </button>
               </div>
             </form>
