@@ -11,12 +11,12 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Established in 2024, Masterminds Africa builds intellectual competition platforms for young Africans across debate, speaking, quiz, spelling, poetry and moot court.",
+          "Established in 2025, Masterminds Africa builds intellectual competition platforms for young Africans across debate, speaking, quiz, spelling, poetry and moot court.",
       },
       { property: "og:title", content: "Our Story — Masterminds Africa" },
       {
         property: "og:description",
-        content: "A young organisation with a continental ambition. Established 2024.",
+        content: "A young organisation with a continental ambition. Established 2025.",
       },
       { property: "og:url", content: "/about" },
     ],
