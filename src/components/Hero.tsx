@@ -16,28 +16,46 @@ export function Hero() {
         aria-hidden="true"
       />
       <div className="container-wide relative grid items-center gap-16 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
-        <div className="rise-in">
-          <p className="eyebrow">
+        <div>
+          <p className="eyebrow rise-in" style={{ animationDelay: "0.05s" }}>
             <span className="size-1.5 rounded-full bg-brand-red" /> Established 2025
           </p>
           <h1 className="mt-6 text-[2.6rem] leading-[0.98] font-extrabold text-navy sm:text-6xl lg:text-[5.4rem]">
-            WHERE GREAT
-            <br />
-            MINDS MEET.
+            <span className="hero-line" style={{ animationDelay: "0.15s" }}>
+              WHERE GREAT
+            </span>
+            <span className="hero-line" style={{ animationDelay: "0.3s" }}>
+              MINDS MEET.
+            </span>
           </h1>
           <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-lg font-extrabold tracking-tight text-brand-red sm:text-xl">
-            <span>Think.</span>
-            <span className="h-4 w-px bg-border" aria-hidden="true" />
-            <span>Compete.</span>
-            <span className="h-4 w-px bg-border" aria-hidden="true" />
-            <span>Lead.</span>
+            {["Think.", "Compete.", "Lead."].map((word, i) => (
+              <span key={word} className="flex items-center gap-x-3">
+                {i > 0 && (
+                  <span
+                    className="rise-in h-4 w-px bg-border"
+                    style={{ animationDelay: `${0.45 + i * 0.12}s` }}
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="rise-in" style={{ animationDelay: `${0.5 + i * 0.12}s` }}>
+                  {word}
+                </span>
+              </span>
+            ))}
           </p>
-          <p className="mt-6 max-w-xl text-base text-muted-foreground sm:text-lg">
+          <p
+            className="rise-in mt-6 max-w-xl text-base text-muted-foreground sm:text-lg"
+            style={{ animationDelay: "0.85s" }}
+          >
             Masterminds Africa creates platforms where young people challenge ideas, showcase
             knowledge, build confidence and discover their potential.
           </p>
 
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <div
+            className="rise-in mt-10 flex flex-col gap-3 sm:flex-row"
+            style={{ animationDelay: "1s" }}
+          >
             <ActionLink to="/competitions" variant="red" size="lg" withArrow className="w-full sm:w-auto">
               Explore Competitions
             </ActionLink>
@@ -48,10 +66,14 @@ export function Hero() {
             </RegisterDialog>
           </div>
 
-          <p className="mt-8 text-sm text-muted-foreground">
+          <p
+            className="rise-in mt-8 text-sm text-muted-foreground"
+            style={{ animationDelay: "1.15s" }}
+          >
             Building Africa&apos;s next generation of thinkers and leaders.
           </p>
         </div>
+
 
         <HeroVisual />
       </div>
