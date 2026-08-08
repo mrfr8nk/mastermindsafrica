@@ -28,7 +28,7 @@ export const Route = createFileRoute("/faq")({
 const faqs = [
   {
     q: "What is Masterminds Africa?",
-    a: "Masterminds Africa is an African youth intellectual and academic competition organisation established in 2024. We run debate, public speaking, quiz, spelling bee, poetry and moot court competitions.",
+    a: "Masterminds Africa is an African youth intellectual and academic competition organisation established in 2025. We run debate, public speaking, quiz, spelling bee, poetry and moot court competitions.",
   },
   {
     q: "Who can take part?",

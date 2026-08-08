@@ -13,7 +13,7 @@ export const BRAND = {
   name: "Masterminds Africa",
   statement: "Where Great Minds Meet.",
   positioning: "Think. Compete. Lead.",
-  founded: "2024",
+  founded: "2025",
   email: "hello@mastermindsafrica.org",
 };
 
@@ -265,7 +265,7 @@ export const countries: Country[] = [
 
 /** Editable impact figures. Use qualitative words until real numbers exist. */
 export const impact: ImpactStat[] = [
-  { value: "2024", label: "Founded", note: "The beginning" },
+  { value: "2025", label: "Founded", note: "The beginning" },
   { value: "Growing", label: "Schools", note: "Figures published once verified" },
   { value: "Building", label: "Participants", note: "Figures published once verified" },
   { value: "6", label: "Competition formats", note: "Live pathways" },

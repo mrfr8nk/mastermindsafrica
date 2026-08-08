@@ -86,7 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Masterminds Africa, established in 2024, creates opportunities for young Africans through intellectual competitions, academic challenges, public speaking, debate and leadership.",
+          "Masterminds Africa, established in 2025, creates opportunities for young Africans through intellectual competitions, academic challenges, public speaking, debate and leadership.",
       },
       { name: "author", content: "Masterminds Africa" },
       { property: "og:site_name", content: "Masterminds Africa" },
@@ -114,7 +114,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@type": "Organization",
           name: "Masterminds Africa",
           slogan: "Where Great Minds Meet.",
-          foundingDate: "2024",
+          foundingDate: "2025",
           description:
             "African youth intellectual and academic competition organisation running debate, public speaking, quiz, spelling bee, poetry and moot court competitions.",
         }),

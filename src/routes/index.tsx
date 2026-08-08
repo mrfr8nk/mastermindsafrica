@@ -45,7 +45,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Masterminds Africa, established in 2024, creates opportunities for young Africans through intellectual competitions, academic challenges, public speaking, debate and leadership.",
+          "Masterminds Africa, established in 2025, creates opportunities for young Africans through intellectual competitions, academic challenges, public speaking, debate and leadership.",
       },
       { property: "og:title", content: "Masterminds Africa | Where Great Minds Meet" },
       {
@@ -103,7 +103,7 @@ function Home() {
       <section className="border-b border-border bg-surface">
         <div className="container-wide grid gap-10 py-14 lg:grid-cols-[1fr_1.1fr] lg:items-center">
           <div>
-            <p className="eyebrow">Established in 2024</p>
+            <p className="eyebrow">Established in 2025</p>
             <p className="mt-4 max-w-md text-xl font-extrabold text-navy sm:text-2xl">
               “Created with a vision to give Africa&apos;s young minds a bigger stage.”
             </p>
@@ -128,7 +128,7 @@ function Home() {
       <section className="border-b border-border py-20 lg:py-28">
         <div className="container-wide grid gap-14 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
-            <SectionHeader index="01" eyebrow="Our Story" title="2024" />
+            <SectionHeader index="01" eyebrow="Our Story" title="2025" />
             <p className="mt-3 text-lg font-extrabold tracking-[0.2em] text-muted-foreground uppercase">
               The Beginning
             </p>
@@ -138,7 +138,7 @@ function Home() {
               A NEW GENERATION OF AFRICAN THINKERS.
             </h3>
             <p className="mt-6 text-base text-muted-foreground sm:text-lg">
-              Established in 2024, Masterminds Africa was created around a simple idea: young people
+              Established in 2025, Masterminds Africa was created around a simple idea: young people
               deserve spaces where their knowledge, ideas, creativity and voices can be challenged
               and celebrated.
             </p>
@@ -555,7 +555,7 @@ function Home() {
       </section>
 
       {/* Final CTA */}
-      <section className="relative overflow-hidden bg-navy py-24 lg:py-32">
+      <Reveal as="section" anim="clip" className="relative overflow-hidden bg-navy py-24 lg:py-32">
         <div className="absolute inset-0 grid-bg-dark opacity-40" aria-hidden="true" />
         <div
           className="absolute top-1/2 left-1/2 size-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-red/12 blur-3xl"
@@ -581,7 +581,7 @@ function Home() {
             </RegisterDialog>
           </div>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

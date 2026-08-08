@@ -11,12 +11,12 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Established in 2024, Masterminds Africa builds intellectual competition platforms for young Africans across debate, speaking, quiz, spelling, poetry and moot court.",
+          "Established in 2025, Masterminds Africa builds intellectual competition platforms for young Africans across debate, speaking, quiz, spelling, poetry and moot court.",
       },
       { property: "og:title", content: "Our Story — Masterminds Africa" },
       {
         property: "og:description",
-        content: "A young organisation with a continental ambition. Established 2024.",
+        content: "A young organisation with a continental ambition. Established 2025.",
       },
       { property: "og:url", content: "/about" },
     ],
@@ -32,20 +32,20 @@ function About() {
         index="01"
         eyebrow="Our Story"
         title="A NEW GENERATION OF AFRICAN THINKERS."
-        description="Established in 2024, built for the future."
+        description="Established in 2025, built for the future."
       />
 
       <section className="border-b border-border py-20 lg:py-28">
         <div className="container-wide grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <p className="text-6xl font-extrabold text-navy sm:text-7xl">2024</p>
+            <p className="text-6xl font-extrabold text-navy sm:text-7xl">2025</p>
             <p className="mt-3 text-sm font-extrabold tracking-[0.24em] text-muted-foreground uppercase">
               The Beginning
             </p>
           </div>
           <div className="space-y-5 border-l-2 border-brand-red pl-7 text-base text-muted-foreground sm:text-lg lg:pl-10">
             <p>
-              In 2024, an idea began: create spaces where young people could challenge themselves,
+              In 2025, an idea began: create spaces where young people could challenge themselves,
               discover their voices and meet others who shared their ambition. That idea became
               Masterminds Africa.
             </p>
