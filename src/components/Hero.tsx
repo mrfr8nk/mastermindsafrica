@@ -2,7 +2,7 @@ import { ArrowRight, Sparkles, Trophy } from "lucide-react";
 import { ActionLink } from "@/components/Action";
 import { RegisterDialog } from "@/components/RegisterDialog";
 import { Brandmark } from "@/components/Brandmark";
-import { Reveal } from "@/components/Reveal";
+import quiz from "@/assets/learners-quiz.jpg.asset.json";
 import quiz from "@/assets/learners-quiz.jpg.asset.json";
 import debate from "@/assets/learners-debate.jpg.asset.json";
 import celebrate from "@/assets/learners-celebrate.jpg.asset.json";
