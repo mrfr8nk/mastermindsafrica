@@ -128,7 +128,7 @@ function Home() {
       <section className="border-b border-border py-20 lg:py-28">
         <div className="container-wide grid gap-14 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
-            <SectionHeader index="01" eyebrow="Our Story" title="2024" />
+            <SectionHeader index="01" eyebrow="Our Story" title="2025" />
             <p className="mt-3 text-lg font-extrabold tracking-[0.2em] text-muted-foreground uppercase">
               The Beginning
             </p>
@@ -138,7 +138,7 @@ function Home() {
               A NEW GENERATION OF AFRICAN THINKERS.
             </h3>
             <p className="mt-6 text-base text-muted-foreground sm:text-lg">
-              Established in 2024, Masterminds Africa was created around a simple idea: young people
+              Established in 2025, Masterminds Africa was created around a simple idea: young people
               deserve spaces where their knowledge, ideas, creativity and voices can be challenged
               and celebrated.
             </p>
