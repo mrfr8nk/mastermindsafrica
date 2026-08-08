@@ -132,8 +132,12 @@ export function Footer() {
         <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <p>{`© 2026 ${settings.brand_name} · Established ${settings.founded}`}</p>
           <p className="flex gap-6">
-            <span>Privacy Policy</span>
-            <span>Terms &amp; Conditions</span>
+            <Link to="/privacy" className="transition-colors hover:text-white">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="transition-colors hover:text-white">
+              Terms &amp; Conditions
+            </Link>
             <Link to="/auth" className="transition-colors hover:text-white">
               Admin
             </Link>
