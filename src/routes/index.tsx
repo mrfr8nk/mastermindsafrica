@@ -45,7 +45,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Masterminds Africa, established in 2024, creates opportunities for young Africans through intellectual competitions, academic challenges, public speaking, debate and leadership.",
+          "Masterminds Africa, established in 2025, creates opportunities for young Africans through intellectual competitions, academic challenges, public speaking, debate and leadership.",
       },
       { property: "og:title", content: "Masterminds Africa | Where Great Minds Meet" },
       {
