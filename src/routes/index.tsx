@@ -562,24 +562,32 @@ function Home() {
           aria-hidden="true"
         />
         <div className="container-wide relative text-center">
-          <p className="eyebrow justify-center">Join Masterminds Africa</p>
-          <h2 className="mx-auto mt-6 max-w-4xl text-4xl font-extrabold text-white sm:text-6xl lg:text-7xl">
-            THE NEXT GREAT MIND COULD BE YOU.
-          </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-base text-white/70 sm:text-lg">
-            Masterminds Africa is building spaces where young Africans can think boldly, compete
-            confidently and lead purposefully.
-          </p>
-          <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-            <ActionLink to="/competitions" variant="red" size="lg" withArrow>
-              Join Masterminds Africa
-            </ActionLink>
-            <RegisterDialog>
-              <button className="inline-flex h-13 items-center justify-center rounded-full border border-white/25 px-7 text-[0.95rem] font-bold text-white transition-all hover:border-white hover:bg-white hover:text-navy">
-                Register Your School
-              </button>
-            </RegisterDialog>
-          </div>
+          <Reveal anim="fade">
+            <p className="eyebrow justify-center">Join Masterminds Africa</p>
+          </Reveal>
+          <Reveal anim="up" delay={160}>
+            <h2 className="mx-auto mt-6 max-w-4xl text-4xl font-extrabold text-white sm:text-6xl lg:text-7xl">
+              THE NEXT GREAT MIND COULD BE YOU.
+            </h2>
+          </Reveal>
+          <Reveal anim="up" delay={340}>
+            <p className="mx-auto mt-6 max-w-2xl text-base text-white/70 sm:text-lg">
+              Masterminds Africa is building spaces where young Africans can think boldly, compete
+              confidently and lead purposefully.
+            </p>
+          </Reveal>
+          <Reveal anim="zoom" delay={520}>
+            <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+              <ActionLink to="/competitions" variant="red" size="lg" withArrow>
+                Join Masterminds Africa
+              </ActionLink>
+              <RegisterDialog>
+                <button className="inline-flex h-13 items-center justify-center rounded-full border border-white/25 px-7 text-[0.95rem] font-bold text-white transition-all hover:border-white hover:bg-white hover:text-navy">
+                  Register Your School
+                </button>
+              </RegisterDialog>
+            </div>
+          </Reveal>
         </div>
       </Reveal>
     </>
