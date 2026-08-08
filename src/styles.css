@@ -390,5 +390,11 @@
     transform: none !important;
     clip-path: none !important;
   }
+
+  .word-reveal-word > span {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
 }
 
