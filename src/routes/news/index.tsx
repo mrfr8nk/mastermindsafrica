@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/PageHeader";
 import { NewsCard } from "@/components/cards";
-import { news } from "@/data/site";
+import { useNews } from "@/hooks/useContent";
 
 export const Route = createFileRoute("/news/")({
   head: () => ({
@@ -22,6 +22,7 @@ export const Route = createFileRoute("/news/")({
 });
 
 function NewsPage() {
+  const news = useNews();
   return (
     <>
       <PageHeader

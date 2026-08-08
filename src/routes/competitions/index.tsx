@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/PageHeader";
 import { CompetitionCard } from "@/components/cards";
-import { competitions } from "@/data/site";
+import { useCompetitions } from "@/hooks/useContent";
 
 export const Route = createFileRoute("/competitions/")({
   head: () => ({
@@ -25,6 +25,7 @@ export const Route = createFileRoute("/competitions/")({
 });
 
 function CompetitionsPage() {
+  const competitions = useCompetitions();
   return (
     <>
       <PageHeader
